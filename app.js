@@ -49,8 +49,8 @@
   document.querySelectorAll(".tab").forEach((b) =>
     b.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b); });
-      document.getElementById("tab-check").hidden = b.dataset.tab !== "check";
-      document.getElementById("tab-ssp").hidden = b.dataset.tab !== "ssp";
+      // 탭마다 <main id="tab-이름"> 하나. 고른 탭만 보이게 (설계조위 산정 방법별 탭, decisions D6-4)
+      document.querySelectorAll("main[id^='tab-']").forEach((m) => { m.hidden = m.id !== "tab-" + b.dataset.tab; });
       if (b.dataset.tab === "check") { map.invalidateSize(); chart.resize(); }
     }));
 

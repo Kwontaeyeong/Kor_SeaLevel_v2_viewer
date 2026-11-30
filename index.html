@@ -17,10 +17,14 @@
   </div>
   <div class="meta" id="meta"></div>
   <p class="headline" id="headline"></p>
-  <!-- 탭 줄은 탭이 하나뿐이라 숨김 (2026-11-30). SSP 탭은 준비될 때까지 숨김 (decisions D6-3).
-       SSP 를 보이게 하려면 nav 와 SSP 버튼의 hidden 을 함께 지운다 -->
-  <nav class="tabs" role="tablist" hidden>
-    <button class="tab active" data-tab="check" role="tab" aria-selected="true">설계기준 점검</button>
+  <!-- 설계조위 산정 방법별 탭 (KDS 64 10 10 4.4.2·4.4.3, decisions D6-4). 판정은 기본 탭(약최고고조위)에서만 한다.
+       ①–④ 는 틀만 있고 추후 진행 (open_issues I-8). SSP 탭은 준비될 때까지 숨김 (D6-3) -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="check" role="tab" aria-selected="true">기본: 약최고고조위 (판정)</button>
+    <button class="tab" data-tab="m1" role="tab" aria-selected="false">① 기왕고극조위</button>
+    <button class="tab" data-tab="m2" role="tab" aria-selected="false">② 재현년도 조위</button>
+    <button class="tab" data-tab="m3" role="tab" aria-selected="false">③ 수치모형 해일고</button>
+    <button class="tab" data-tab="m4" role="tab" aria-selected="false">④ 확률·경제성</button>
     <button class="tab" data-tab="ssp" role="tab" aria-selected="false" hidden>SSP 시나리오</button>
   </nav>
 </header>
@@ -77,6 +81,56 @@
       </div>
     </div>
   </section>
+</main>
+
+<!-- ①–④ 안내 탭: 내용은 KDS 64 10 10 4.4.3 (2) 원문 요약 (docs/source_check.md 1-2절) -->
+<main id="tab-m1" class="layout single" hidden>
+  <div class="card plan">
+    <span class="plan-tag">추후 진행 예정</span>
+    <h2>① 기왕고극조위</h2>
+    <p class="plan-def">관측된 가장 높은 조위, 또는 여기에 설계자 판단으로 여유를 더한 조위 <small>(KDS 64 10 10 4.4.3 (2) ①)</small></p>
+    <dl>
+      <dt>기준서가 적은 한계</dt><dd>장기 자료가 필요하고, 그보다 높은 조위가 오지 않는다는 보장이 없다.</dd>
+      <dt>우리 자료로 할 수 있는 것</dt><dd>관측소별 관측 최고 조위와 날짜는 이미 계산해 두었다 (2단계, KDS 최극조위 표와 대조). 현행 약최고고조위보다 실제 기록이 얼마나 높았는지 보여 줄 수 있다.</dd>
+      <dt>정해야 할 것</dt><dd>더할 여유(cm)와 그 근거. 같은 기록의 최고값이라 이것으로 사건을 '판정'하지는 않는다 (넘는 사건은 정의상 없음).</dd>
+    </dl>
+  </div>
+</main>
+<main id="tab-m2" class="layout single" hidden>
+  <div class="card plan">
+    <span class="plan-tag">추후 진행 예정</span>
+    <h2>② 재현년도 조위</h2>
+    <p class="plan-def">이상조위 발생확률곡선에서 구한 어떤 재현년도(예: 50년)의 조위 <small>(KDS 64 10 10 4.4.3 (2) ②)</small></p>
+    <dl>
+      <dt>기준서가 적은 한계</dt><dd>짧은 자료로 긴 기간을 예측하므로 신뢰성 문제가 있다.</dd>
+      <dt>우리 자료로 할 수 있는 것</dt><dd>관측소별 연최고 조위로 50·100년 조위와 재현빈도 곡선을 구하고, 국내 논문 값(정신택 외 2008, 23곳 10–200년)과 비교할 수 있다.</dd>
+      <dt>정해야 할 것</dt><dd>분포(GEV / Gumbel / 둘 다), 해면 상승 추세 제거 여부, 연최고를 쓸 해의 조건, 기준면이 바뀐 구간 처리(나눠서 분석 등), 최소 관측 연수. 근거: NOAA 067, 정신택 외 2008.</dd>
+    </dl>
+  </div>
+</main>
+<main id="tab-m3" class="layout single" hidden>
+  <div class="card plan">
+    <span class="plan-tag muted">우리 자료로는 계산 불가 · 추후 검토</span>
+    <h2>③ 약최고고조위 + 수치모형 해일고</h2>
+    <p class="plan-def">해일 수치모형 등으로 추산한 해일고를 약최고고조위에 더한 조위 <small>(KDS 64 10 10 4.4.3 (2) ③)</small></p>
+    <dl>
+      <dt>기준서가 적은 한계</dt><dd>약최고고조위 기준이라 장래를 보장하지 않는다.</dd>
+      <dt>필요한 것</dt><dd>태풍 바람장·기압장, 해저 지형과 계산 격자, 해일 수치모형 (예: ADCIRC, Delft3D, MIKE 21). 또는 공공기관·연구기관이 낸 해일고 결과를 받아 오는 방법.</dd>
+      <dt>정해야 할 것</dt><dd>모형을 직접 돌릴지, 공개된 결과를 쓸지. 관측 해일 통계로 대신하면 기준서 방법과 달라지므로 별도 근거가 필요하다.</dd>
+    </dl>
+  </div>
+</main>
+<main id="tab-m4" class="layout single" hidden>
+  <div class="card plan">
+    <span class="plan-tag muted">이번 범위 밖 · 추후 검토</span>
+    <h2>④ 발생확률 · 배후지 피해액 · 대책시설 건설비</h2>
+    <p class="plan-def">발생확률과 배후지 피해액, 대책시설 건설비를 함께 따져 결정한 조위 <small>(KDS 64 10 10 4.4.3 (2) ④)</small></p>
+    <dl>
+      <dt>기준서가 적은 한계</dt><dd>피해액 추정에 기술과 노력이 많이 든다.</dd>
+      <dt>필요한 것</dt><dd>②의 발생확률, 관측소 배후지의 피해액, 대책시설 건설비 자료.</dd>
+      <dt>정해야 할 것</dt><dd>다룰지 여부와 자료를 어디서 구할지.</dd>
+    </dl>
+  </div>
 </main>
 
 <main id="tab-ssp" class="layout single" hidden>
