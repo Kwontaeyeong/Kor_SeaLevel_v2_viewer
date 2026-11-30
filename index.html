@@ -17,9 +17,10 @@
   </div>
   <div class="meta" id="meta"></div>
   <p class="headline" id="headline"></p>
-  <nav class="tabs" role="tablist">
+  <!-- 탭 줄은 탭이 하나뿐이라 숨김 (2026-11-30). SSP 탭은 준비될 때까지 숨김 (decisions D6-3).
+       SSP 를 보이게 하려면 nav 와 SSP 버튼의 hidden 을 함께 지운다 -->
+  <nav class="tabs" role="tablist" hidden>
     <button class="tab active" data-tab="check" role="tab" aria-selected="true">설계기준 점검</button>
-    <!-- SSP 탭은 준비될 때까지 숨김 (사람이 정함, 2026-11-16 — decisions D6-3). 보이게 하려면 hidden 을 지운다 -->
     <button class="tab" data-tab="ssp" role="tab" aria-selected="false" hidden>SSP 시나리오</button>
   </nav>
 </header>
@@ -37,21 +38,13 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="hint" id="table-hint"></p>
+      <details class="more"><summary>표 읽는 법</summary><p class="hint" id="table-hint"></p></details>
     </div>
   </section>
 
   <section class="right">
     <div class="card detail" id="detail"></div>
     <div class="right-bottom">
-      <div class="card typhoons">
-        <div class="ty-head">
-          <h3>이 관측소를 지나간 태풍</h3>
-          <div class="seg" id="ty-filter"><button data-f="reach" class="on">관심 이상만</button><button data-f="all">전체</button></div>
-        </div>
-        <div id="ty-list" class="ty-wrap"></div>
-        <p class="hint">최신 태풍이 위. 태풍을 누르면 그래프가 그 기간으로 확대됩니다. ※ = 기준면이 바뀌었을 수 있는 기간.</p>
-      </div>
       <div class="card chart-card">
         <h3 id="chart-title">시간별 조위</h3>
         <div class="range-bar">
@@ -66,11 +59,21 @@
         <div id="ty-info" class="ty-info"></div>
         <div class="chart-mode">지금 표시: <span id="chart-mode"></span></div>
         <div id="chart"></div>
+        <details class="more"><summary>그래프 읽는 법</summary>
         <p class="hint">평상시를 포함한 전체 관측 기록입니다. 옅은 보라색 띠 = 태풍 사건 구간(태풍 영역 통과 앞뒤 24시간), 점선 = 단계 높이,
           점 = 태풍별 최고 조위 (속이 빈 점 = 기준면 불확실 기간, 누르면 자세히). 넓은 기간은 하루 최고(진한 선)·최저(옅은 선)로,
           120일 이하로 좁히면 시간별 값으로 보입니다. 비어 있는 곳은 결측이거나 플래그로 쓰지 않는 값입니다.
-          CSV에는 보이는 기간의 시간별 조위가 모두 들어갑니다.</p>
+          CSV에는 보이는 기간의 시간별 조위가 모두 들어갑니다. 조위는 관측소마다 기준면(D.L.)이 달라 관측소끼리 숫자를 바로 비교하지 않습니다.</p>
+        </details>
         <div id="th-note" class="th-note"></div>
+      </div>
+      <div class="card typhoons">
+        <div class="ty-head">
+          <h3>이 관측소를 지나간 태풍</h3>
+          <div class="seg" id="ty-filter"><button data-f="reach" class="on">관심 이상만</button><button data-f="all">전체</button></div>
+        </div>
+        <div id="ty-list" class="ty-wrap"></div>
+        <p class="hint">최신 태풍이 위. 태풍을 누르면 그래프가 그 기간으로 확대됩니다. ※ = 기준면이 바뀌었을 수 있는 기간.</p>
       </div>
     </div>
   </section>

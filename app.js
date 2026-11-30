@@ -393,10 +393,11 @@
                  { type: "inside", filterMode: "none" }],
       series: [
         { id: "level", name: n1, type: "line", data: w.line, showSymbol: false, connectNulls: false,   // sampling 은 빈칸을 무시하고 이어 그려서 쓰지 않음
-          lineStyle: { width: 1, color: "#4589ff" }, markLine: { symbol: "none", silent: true, data: thLines(s) },
+          lineStyle: { width: 1, color: "#4589ff" }, itemStyle: { color: "#4589ff" },   // itemStyle: 범례 표식 색을 선과 맞춤
+          markLine: { symbol: "none", silent: true, data: thLines(s) },
           // 태풍 사건 구간 (태풍 영역 통과 ±24 h) 을 옅게 칠함
           markArea: { silent: true, itemStyle: { color: "rgba(91,63,163,0.10)" }, data: areas } },
-        { id: "low", name: n2, type: "line", data: w.low, showSymbol: false, connectNulls: false, lineStyle: { width: 0.8, color: "#a6c8ff" } },
+        { id: "low", name: n2, type: "line", data: w.low, showSymbol: false, connectNulls: false, lineStyle: { width: 0.8, color: "#a6c8ff" }, itemStyle: { color: "#a6c8ff" } },
         { id: "peaks", type: "scatter", data: pts, symbolSize: 9, z: 5 },
       ],
     }, true);
